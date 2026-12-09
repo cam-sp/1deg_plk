@@ -74,6 +74,8 @@
 
 # Time stepping parameters
  &PARM03
+# start 1992 (nIter0=2) with pickup_ptracers = 1997-01-01 hindcast tracers + WOA18 NO3/PO4/SiO2
+# (../pickup_reset_1997/pickup_ptracers.0000043836.*, renamed to .0000000002.*)
  nIter0=2,
  pickupSuff='0000000002',
 #2 lev2 for testing:

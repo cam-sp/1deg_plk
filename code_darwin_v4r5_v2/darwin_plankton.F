@@ -1620,6 +1620,14 @@ C==== Mortality and parameterized exudation ============================
         exude_DOC = exude_DOC + (1.-ExportFracMort2(jp))*mortX2
         exude_POC = exude_POC +     ExportFracMort2(jp) *mortX2
         respir = respir + mortX
+C MORTFIX: linear mortality is treated as respiration for carbon (to DIC),
+C so its N, P, Fe, Si go to the inorganic pools too (they used to go to
+C DOM/POM without any carbon, making DOM N- and P-rich).
+        respirN  = respirN  + mortX*Qn(jp)
+        respirP  = respirP  + mortX*Qp(jp)
+        respirFe = respirFe + mortX*Qfe(jp)
+        respirSi = respirSi + mortX*Qsi(jp)
+        mortX = 0. _d 0
 #endif
 
         exude_DON = exude_DON + (1.-ExportFracMort(jp)) *mortX *Qn(jp)
@@ -1637,7 +1645,11 @@ C==== Mortality and parameterized exudation ============================
         exude_POFe= exude_POFe+     ExportFracMort(jp)  *mortX *Qfe(jp)
      &                        +     ExportFracMort2(jp) *mortX2*Qfe(jp)
 
+#ifdef DARWIN_ALLOW_CSTORE
         exude_POSi = exude_POSi + mort_c(jp)*Qsi(jp)
+#else
+        exude_POSi = exude_POSi + mortX2*Qsi(jp)
+#endif
 
         exude_PIC = exude_PIC + mort_c(jp)*R_PICPOC(jp)
 
